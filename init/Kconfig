@@ -6,6 +6,27 @@ config KERNELVERSION
 	string
 	option env="KERNELVERSION"
 
+config KBUILD_CC_NAME
+	string
+	option env="KCONFIG_CC_NAME"
+
+config KBUILD_LD_NAME
+	string
+	option env="KCONFIG_LD_NAME"
+
+config KBUILD_LLVM_IAS
+	string
+	option env="KCONFIG_LLVM_IAS"
+
+config CC_IS_CLANG
+	def_bool KBUILD_CC_NAME = "clang"
+
+config LD_IS_LLD
+	def_bool KBUILD_LD_NAME = "lld"
+
+config AS_IS_LLVM
+	def_bool CC_IS_CLANG && KBUILD_LLVM_IAS = "1"
+
 config DEFCONFIG_LIST
 	string
 	depends on !UML

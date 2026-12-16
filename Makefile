@@ -481,6 +481,12 @@ export KBUILD_AFLAGS_MODULE KBUILD_CFLAGS_MODULE KBUILD_LDFLAGS_MODULE
 export KBUILD_AFLAGS_KERNEL KBUILD_CFLAGS_KERNEL
 export KBUILD_ARFLAGS
 
+# Linux 4.14 Kconfig has no shell probes. Keep these values visible to
+# both the config tools and the change checks in include/config/auto.conf.cmd.
+export KCONFIG_CC_NAME := $(cc-name)
+export KCONFIG_LD_NAME := $(ld-name)
+export KCONFIG_LLVM_IAS := $(LLVM_IAS)
+
 # When compiling out-of-tree modules, put MODVERDIR in the module
 # tree rather than in the kernel tree. The kernel tree might
 # even be read-only.
